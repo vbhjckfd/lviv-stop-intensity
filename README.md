@@ -8,9 +8,8 @@ Table of every Lviv public transport stop: its routes and how many buses, trolle
 - **x / y:** latitude / longitude (WGS 84), as in the original QGIS layer. In QGIS pick `y` as the X field and `x` as the Y field when importing `stops.csv`.
 
 ```bash
-npm test
-npm run build    # download the timetable, rewrite public/stops.json and public/stops.csv
-npm run deploy   # build, then publish to Cloudflare Workers
+make deploy   # download the timetable, rebuild public/stops.json and public/stops.csv, publish to Cloudflare Workers
+make test
 ```
 
-Needs Node 22+ and `unzip`; no npm dependencies. Data refreshes only when you run `npm run deploy`.
+Needs Node 22+ and `unzip`; no npm dependencies. Data refreshes only when you run `make deploy`.
