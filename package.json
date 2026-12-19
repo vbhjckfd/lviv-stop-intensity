@@ -4,7 +4,7 @@
   "description": "Lviv public transport stops with the number of buses, trolleybuses and trams passing in the busiest morning hour",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": { "node": ">=26" },
   "scripts": {
     "build": "node src/build.js",
     "test": "node --test",

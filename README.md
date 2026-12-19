@@ -1,6 +1,10 @@
 # lviv-stop-intensity
 
+**English** · [Українська](README.uk.md)
+
 Table of every Lviv public transport stop: its routes and how many buses, trolleybuses and trams pass in the busiest morning hour.
+
+Page: <https://lviv-stop-intensity.vbhjckfd.workers.dev>
 
 Tabs: the table, a map with dots sized by intensity, passes for any hour and day type, average minutes between vehicles, and planned against observed passes. The address always describes the view on screen, so any of them can be shared as a link.
 
@@ -16,4 +20,4 @@ make test
 make observed # recount observed passes; needs ../gtfs-eta, pandas and pyarrow
 ```
 
-Needs Node 22+ and `unzip`; no npm dependencies. Data refreshes only when you run `make deploy`.
+Needs Node 26+ and `unzip`; no npm dependencies. Data refreshes only when you run `make deploy`.
