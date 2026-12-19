@@ -62,3 +62,18 @@ s2,127,Центр (125),49.8,24.04
 s3,0074-01,Соборна,49.8,24.05`;
   assert.deepEqual(buildTable({ ...feed, stops }).rows.map((r) => r.code), ["74-01", "125", "127"]);
 });
+
+test("gives every stop its passes by day type, mode and hour", () => {
+  const { stopIds, hours } = buildTable(feed);
+  assert.deepEqual(stopIds, ["s2", "s3", "s1"]); // same order as rows
+  const at = (stop, day, mode) => Object.entries(hours[stopIds.indexOf(stop)][day][mode]).filter(([, n]) => n);
+  assert.deepEqual(at("s1", 0, 0), [["7", 1], ["8", 2]]); // weekday buses
+  assert.deepEqual(at("s2", 0, 1), [["17", 4]]); // weekday trolleybuses
+  assert.deepEqual(at("s1", 2, 2), [["8", 1]]); // Sunday trams
+  assert.deepEqual(at("s1", 1, 0), []); // nothing on Saturday
+});
+
+test("counts a pass after midnight in the small hours", () => {
+  const { stopIds, hours } = buildTable({ ...feed, stopTimes: feed.stopTimes + "\nd,24:10:00,24:10:00,s3,6" });
+  assert.equal(hours[stopIds.indexOf("s3")][0][1][0], 1);
+});

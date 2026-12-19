@@ -1,6 +1,7 @@
-// Downloads the Lviv GTFS timetable and writes public/stops.json (the page) and public/stops.csv (QGIS, Excel).
+// Downloads the Lviv GTFS timetable and writes public/stops.json and public/hours.json (the page), and
+// public/stops.csv (QGIS, Excel). Observed passes come from data/observed.json, see src/observed.py.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { buildTable, toCsv } from "./table.js";
@@ -29,7 +30,7 @@ try {
   writeFileSync(zip, Buffer.from(await res.arrayBuffer()));
   const read = (name) => execFileSync("unzip", ["-p", zip, `${name}.txt`], { encoding: "utf8", maxBuffer: 1 << 29 });
 
-  const { peakHour, rows } = buildTable({
+  const { peakHour, rows, stopIds, hours } = buildTable({
     stops: read("stops"),
     routes: read("routes"),
     calendar: read("calendar"),
@@ -42,6 +43,11 @@ try {
 
   const out = (name, body) => writeFileSync(new URL(`../public/${name}`, import.meta.url), body);
   out("stops.json", JSON.stringify({ peakHour, updated, columns: Object.values(COLUMNS), rows: cells }));
+  const { stops: seen, ...period } = JSON.parse(readFileSync(new URL("../data/observed.json", import.meta.url), "utf8"));
+  out("hours.json", JSON.stringify({
+    hours: hours.map((days) => days.map((modes) => modes.map((byHour) => (byHour.some(Boolean) ? byHour : 0)))),
+    observed: { ...period, stops: stopIds.map((id) => seen[id] ?? null) },
+  }));
   out("stops.csv", toCsv([Object.values(COLUMNS), ...cells]));
   console.log(`${rows.length} stops, peak ${peakHour}:00-${peakHour + 1}:00`);
 } finally {
