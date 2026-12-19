@@ -44,15 +44,19 @@ export function buildTable({ stops, routes, calendar, trips, stopTimes }) {
   const peakHour = MORNING.reduce((best, h) => ((total[h] ?? 0) > (total[best] ?? 0) ? h : best));
   if (!total[peakHour]) throw new Error("No weekday morning service in the feed");
 
+  const taken = new Set();
   const rows = [...parse(stops)]
     .map((s) => {
-      // stop_code is blank for many stops; the number in the name is always there.
-      const [, name, code] = s.stop_name.match(/^(.*?)\s*(?:\(([\d-]+)\))?$/);
+      // Riders see the code in the name; stop_code is often blank, but right when the name copies a neighbour's.
+      const [, name, printed] = s.stop_name.match(/^(.*?)\s*(?:\(([\d-]+)\))?$/);
+      const own = /^[\d-]+$/.test(s.stop_code) ? s.stop_code.replace(/^0+/, "") : "";
+      const code = printed && !(taken.has(printed) && own && !taken.has(own)) ? printed : own;
+      taken.add(code);
       const { names, passes } = seen.get(s.stop_id) ?? { names: {}, passes: {} };
       const list = (mode) => [...(names[mode] ?? [])].sort((a, b) => a.localeCompare(b, "uk", { numeric: true })).join(" ");
       const [buses, trolleys, trams] = ["buses", "trolleys", "trams"].map(list);
       return {
-        code: code ?? s.stop_code,
+        code,
         name,
         x: Number(s.stop_lat),
         y: Number(s.stop_lon),

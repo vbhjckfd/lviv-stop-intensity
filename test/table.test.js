@@ -54,3 +54,11 @@ test("CSV quotes names that contain commas or quotes", () => {
   const csv = toCsv([["a", "b"], ["Ринок, площа", 'К-тр "Львів"']]);
   assert.equal(csv, 'a,b\n"Ринок, площа","К-тр ""Львів"""\n');
 });
+
+test("uses the stop's own code when its name repeats a neighbour's", () => {
+  const stops = `stop_id,stop_code,stop_name,stop_lat,stop_lon
+s1,125,Центр (125),49.8,24.03
+s2,127,Центр (125),49.8,24.04
+s3,0074-01,Соборна,49.8,24.05`;
+  assert.deepEqual(buildTable({ ...feed, stops }).rows.map((r) => r.code), ["74-01", "125", "127"]);
+});
