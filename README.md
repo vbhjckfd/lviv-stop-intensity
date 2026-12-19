@@ -4,7 +4,7 @@
 
 Table of every Lviv public transport stop: its routes and how many buses, trolleybuses and trams pass in the busiest morning hour.
 
-Page: <https://lviv-stop-intensity.vbhjckfd.workers.dev>
+Page: <https://intensity.lad.lviv.ua>
 
 Tabs: the table, a map with dots sized by intensity, passes for any hour and day type, average minutes between vehicles, and planned against observed passes. The address always describes the view on screen, so any of them can be shared as a link.
 

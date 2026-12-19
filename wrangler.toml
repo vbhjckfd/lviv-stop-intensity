@@ -1,6 +1,8 @@
 name = "lviv-stop-intensity"
 compatibility_date = "2026-12-01"
 workers_dev = true
+# workers.dev names are slow to resolve (1.1.1.1 often takes 2-4 s or fails), so this is the address to share.
+routes = [{ pattern = "intensity.lad.lviv.ua", custom_domain = true }]
 
 # Assets-only Worker: no script, Cloudflare serves public/ straight from the edge.
 [assets]
