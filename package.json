@@ -1,0 +1,13 @@
+{
+  "name": "lviv-stop-intensity",
+  "version": "0.1.0",
+  "description": "Lviv public transport stops with the number of buses, trolleybuses and trams passing in the busiest morning hour",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node src/build.js",
+    "test": "node --test",
+    "deploy": "npm run build && npx --yes wrangler@4 deploy"
+  }
+}

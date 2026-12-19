@@ -1,0 +1,7 @@
+name = "lviv-stop-intensity"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Assets-only Worker: no script, Cloudflare serves public/ straight from the edge.
+[assets]
+directory = "./public"
